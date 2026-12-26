@@ -5,6 +5,7 @@ $first = $parts[0] ?? '?';
 $last = count($parts) > 1 ? end($parts) : '';
 $initials = mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1));
 @endphp
+<link rel="stylesheet" href="{{ asset('modules/crm/css/permissions.css') }}">
 <header class="navbar">
     <!-- Khu vực bên trái -->
     <a class="logo" href="{{ route('crm.workspace') }}">
@@ -16,31 +17,31 @@ $initials = mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1));
         <div class="nav-dropdown">
             <button type="button" class="nav-item" aria-expanded="false"> <i class="fa-solid fa-briefcase" aria-hidden="true"></i>Sales <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i> </button>
             <div class="nav-dropdown-menu">
-                <button type="button" class="nav-dropdown-item" data-preview> Khách hàng tiềm năng </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Cơ hội kinh doanh </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Hoạt động chăm sóc </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Lịch hẹn </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Bàn giao báo giá </button>
+                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.leads.view'))> Khách hàng tiềm năng </button>
+                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.opportunities.view'))> Cơ hội kinh doanh </button>
+                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.activities.view'))> Hoạt động chăm sóc </button>
+                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.activities.view'))> Lịch hẹn </button>
+                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.quotes.request'))> Bàn giao báo giá </button>
             </div>
         </div>
         <!-- Menu Báo cáo -->
         <div class="nav-dropdown">
             <button type="button" class="nav-item" aria-expanded="false"> <i class="fa-solid fa-chart-column" aria-hidden="true"></i>Reporting <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i> </button>
             <div class="nav-dropdown-menu">
-                <button type="button" class="nav-dropdown-item" data-preview> Báo cáo khách hàng </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Báo cáo cơ hội </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Báo cáo hoạt động </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Phân tích pipeline </button>
+                <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Báo cáo khách hàng </button>
+                <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Báo cáo cơ hội </button>
+                <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Báo cáo hoạt động </button>
+                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.pipeline.view'))> Phân tích pipeline </button>
             </div>
         </div>
         <!-- Menu Cấu hình -->
         <div class="nav-dropdown">
             <button type="button" class="nav-item" aria-expanded="false"> <i class="fa-solid fa-gear" aria-hidden="true"></i>Configuration <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i> </button>
             <div class="nav-dropdown-menu">
-                <button type="button" class="nav-dropdown-item" data-preview> Nhóm kinh doanh </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Giai đoạn cơ hội </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Loại hoạt động </button>
-                <button type="button" class="nav-dropdown-item" data-preview> Phân quyền </button>
+                <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Nhóm kinh doanh </button>
+                <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Giai đoạn cơ hội </button>
+                <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Loại hoạt động </button>
+                <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Phân quyền </button>
             </div>
         </div>
     </nav>
