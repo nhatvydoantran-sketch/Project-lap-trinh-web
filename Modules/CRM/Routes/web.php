@@ -22,4 +22,5 @@ Route::middleware(['auth', 'can:access CRM'])
 
         require __DIR__ . '/activities.php';
 
+        require __DIR__ . '/permission-preview.php';
     });
