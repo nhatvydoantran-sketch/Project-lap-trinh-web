@@ -19,8 +19,18 @@ $initials = mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1));
             <div class="nav-dropdown-menu">
                 <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.leads.view'))> Khách hàng tiềm năng </button>
                 <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.opportunities.view'))> Cơ hội kinh doanh </button>
-                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.activities.view'))> Hoạt động chăm sóc </button>
-                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.activities.view'))> Lịch hẹn </button>
+                <button type="button"
+        class="nav-dropdown-item"
+        @disabled(!auth()->user()->can('crm.activities.view'))
+        onclick="window.location.href='{{ route('crm.activities.index') }}'">
+    Hoạt động chăm sóc
+</button>
+                <button type="button"
+        class="nav-dropdown-item"
+        @disabled(!auth()->user()->can('crm.activities.view'))
+        onclick="window.location.href='{{ route('crm.activities.calendar') }}'">
+    Lịch hẹn
+</button>
                 <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.quotes.request'))> Bàn giao báo giá </button>
             </div>
         </div>
