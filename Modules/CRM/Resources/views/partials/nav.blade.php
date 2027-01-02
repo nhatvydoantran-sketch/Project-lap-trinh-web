@@ -18,7 +18,19 @@ $initials = mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1));
             <button type="button" class="nav-item" aria-expanded="false"> <i class="fa-solid fa-briefcase" aria-hidden="true"></i>Sales <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i> </button>
             <div class="nav-dropdown-menu">
                 <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.leads.view'))> Khách hàng tiềm năng </button>
-                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.opportunities.view'))> Cơ hội kinh doanh </button>
+                <button type="button"
+        class="nav-dropdown-item"
+        @disabled(!auth()->user()->can('crm.pipeline.view') || !auth()->user()->can('crm.opportunities.view'))
+        onclick="window.location.href='{{ route('crm.opportunities.index') }}'">
+    Cơ hội kinh doanh
+</button>
+                {{-- Lối vào tạm để xem giao diện. Bỏ khi trang chi tiết lead có nút Đánh giá. --}}
+                <button type="button"
+        class="nav-dropdown-item"
+        @disabled(!auth()->user()->can('crm.leads.assessment.view'))
+        onclick="window.location.href='{{ route('crm.leads.qualification', ['lead' => 1]) }}'">
+    Đánh giá lead
+</button>
                 <button type="button"
         class="nav-dropdown-item"
         @disabled(!auth()->user()->can('crm.activities.view'))
@@ -41,7 +53,12 @@ $initials = mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1));
                 <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Báo cáo khách hàng </button>
                 <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Báo cáo cơ hội </button>
                 <button type="button" class="nav-dropdown-item" disabled title="Chưa có quyền riêng trong bảng phân quyền CRM"> Báo cáo hoạt động </button>
-                <button type="button" class="nav-dropdown-item" data-preview @disabled(!auth()->user()->can('crm.pipeline.view'))> Phân tích pipeline </button>
+                <button type="button"
+        class="nav-dropdown-item"
+        @disabled(!auth()->user()->can('crm.pipeline.view') || !auth()->user()->can('crm.opportunities.view'))
+        onclick="window.location.href='{{ route('crm.opportunities.index') }}'">
+    Phân tích pipeline
+</button>
             </div>
         </div>
         <!-- Menu Cấu hình -->

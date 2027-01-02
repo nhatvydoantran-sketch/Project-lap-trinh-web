@@ -1,0 +1,97 @@
+/* Trang Pipeline và Đánh giá lead. Màu theo style.css và trang Hoạt động. */
+.crm-opp-page {
+    --primary: #FF92D9;
+    --hover: #FF89BF;
+    --light: #FFF0F6;
+    --border: #F2DCE8;
+    --field-border: #DDBFD0;
+    --heading: #88496B;
+    --muted: #75656F;
+
+    padding: 24px;
+    color: #403743;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.crm-opp-page * { box-sizing: border-box; }
+.crm-opp-page h1 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; color: var(--heading); }
+.crm-opp-page h2 { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: var(--heading); }
+.crm-opp-page p { margin: 0; }
+.crm-opp-page .opp-head { margin-bottom: 18px; }
+.crm-opp-page .opp-muted { color: var(--muted); font-size: 14px; }
+.crm-opp-page .opp-note { margin-bottom: 12px; }
+
+/* Form */
+.crm-opp-page .opp-field { margin-bottom: 14px; min-width: 0; }
+.crm-opp-page .opp-field label,
+.crm-opp-page .opp-choice legend { display: block; margin-bottom: 6px; padding: 0; font-size: 14px; font-weight: 600; color: var(--heading); }
+.crm-opp-page .opp-field input,
+.crm-opp-page .opp-field select,
+.crm-opp-page .opp-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--field-border);
+    border-radius: 10px;
+    background-color: var(--light);
+    color: inherit;
+    font: inherit;
+}
+.crm-opp-page .opp-field :is(input, select) { height: 46px; }
+.crm-opp-page .opp-field textarea { min-height: 76px; resize: vertical; }
+.crm-opp-page :is(input, select, textarea, button, a):focus-visible { outline: 3px solid #1976A3; outline-offset: 2px; }
+.crm-opp-page .opp-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.crm-opp-page .opp-choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 14px; padding: 0; border: 0; }
+.crm-opp-page .opp-choice label { display: flex; align-items: center; gap: 8px; padding: 11px; border: 1px solid var(--field-border); border-radius: 10px; cursor: pointer; }
+.crm-opp-page .opp-choice label:has(:checked) { background: #FFE1EF; border-color: #C0588F; font-weight: 600; }
+.crm-opp-page .opp-choice input { accent-color: #B64B83; }
+
+/* Nút */
+.crm-opp-page .opp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.crm-opp-page .opp-btn { display: inline-block; padding: 11px 17px; border: 0; border-radius: 10px; background: var(--primary); color: black; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.crm-opp-page .opp-btn:not(:disabled):hover { background: var(--hover); }
+.crm-opp-page .opp-btn-alt { background: #F2EDF1; color: #54474F; }
+.crm-opp-page .opp-btn-alt:not(:disabled):hover { background: #E6DDE4; }
+.crm-opp-page .opp-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Khối nội dung */
+.crm-opp-page .opp-alert { margin-bottom: 16px; padding: 13px 15px; border-radius: 12px; background: #FFF4DB; color: #664619; }
+.crm-opp-page .opp-alert-ok { background: #D5F6EB; color: #17543F; }
+.crm-opp-page .opp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; align-items: start; }
+.crm-opp-page .opp-panel { margin-bottom: 18px; padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: white; }
+.crm-opp-page dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 9px 12px; margin: 0; }
+.crm-opp-page dt { color: var(--muted); font-size: 14px; }
+.crm-opp-page dd { margin: 0; overflow-wrap: anywhere; }
+.crm-opp-page dl + .opp-muted { margin: 12px 0; }
+.crm-opp-page .opp-log { padding: 10px 0; border-top: 1px solid var(--border); }
+.crm-opp-page .opp-log time { color: var(--muted); font-size: 13px; }
+
+/* Pipeline */
+.crm-opp-page .opp-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 12px; margin-bottom: 4px; }
+.crm-opp-page .opp-filters .opp-field { flex: 1 1 200px; }
+.crm-opp-page .opp-filters .opp-actions { margin-bottom: 14px; }
+.crm-opp-page .opp-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.crm-opp-page .opp-board-one { grid-template-columns: minmax(0, 360px); }
+.crm-opp-page .opp-col { min-width: 0; padding: 11px; border-radius: 14px; background: #FAF5F8; }
+.crm-opp-page .opp-col header { min-height: 48px; }
+.crm-opp-page .opp-col h2 { margin: 0; font-size: 15px; }
+.crm-opp-page .opp-col h2 span { font-weight: 400; color: #403743; }
+.crm-opp-page .opp-col header p { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.crm-opp-page .opp-card { margin-top: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: white; }
+.crm-opp-page .opp-card h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--heading); overflow-wrap: anywhere; }
+.crm-opp-page .opp-card p { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.crm-opp-page .opp-card .opp-value { font-size: 15px; font-weight: 700; color: #403743; font-variant-numeric: tabular-nums; }
+.crm-opp-page .opp-card .opp-btn { width: 100%; margin-top: 10px; padding: 9px 12px; font-size: 14px; }
+.crm-opp-page .opp-empty { padding: 48px 20px; text-align: center; }
+
+/* .crm-wrapper đã là container trong permissions.css */
+@container (max-width: 900px) {
+    .crm-opp-page .opp-two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .crm-opp-page .opp-board { grid-template-columns: minmax(0, 1fr); }
+    .crm-opp-page .opp-col header { min-height: 0; }
+}
+@container (max-width: 540px) {
+    .crm-opp-page { padding: 16px 0; }
+    .crm-opp-page .opp-fields,
+    .crm-opp-page .opp-choice { grid-template-columns: minmax(0, 1fr); }
+    .crm-opp-page .opp-panel { padding: 15px; }
+}
